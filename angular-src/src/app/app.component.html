@@ -1,0 +1,69 @@
+<div class="app-container">
+
+  <header class="file-header">
+    <h2>ファイル情報</h2>
+  </header>
+
+  <section class="action-area">
+    <h4>テキスト</h4>
+    <div>
+      <textarea placeholder="テキストを入力" (change)="setInput($event)"></textarea>
+    </div>
+    <div>
+      <button class="dialog-btn" (click)="overwrite()">
+        上書き
+      </button>
+      <button class="dialog-btn" (click)="add()">
+        追記
+      </button>
+      <button class="dialog-btn" (click)="deleteText()">
+        削除
+      </button>
+    </div>
+    <div>
+      <button class="dialog-btn" (click)="loadText()">
+        テキスト読み込み
+      </button>
+      <div id="text">
+        <p>{{ textInput() }}</p>
+      </div> 
+    </div>
+  </section>
+
+  <section class="action-area">
+    <h4>画像</h4>
+    <div>
+      <input type="file" accept="image/*" #fileInput (change)="onFileSelect($event)" style="display:none">
+      <button class="dialog-btn" (click)="fileInput.click()">画像を選択</button>
+    </div>
+    <div>
+      <button class="dialog-btn" (click)="saveImage()">
+        保存
+      </button>
+    </div>
+    <div>
+      <button class="dialog-btn">
+        画像読み込み
+      </button>
+      <div id="text">
+        <!-- プレビュー -->
+        @if (imagePreview()) {
+          <img [src]="imagePreview()">
+        }
+      </div> 
+    </div>
+  </section>
+
+  <section class="file-status">
+    @if (files().length === 0) {
+      <p>ファイルが見つかりません。</p>
+    }
+    @for (item of files(); track item.name) {
+      <div>
+        <span class="file-icon">📁</span>
+        <span class="file-label">{{ item.name }}</span>
+      </div>
+    }
+  </section>
+
+</div>
